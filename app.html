@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFL Trivia</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #e8eee9;
+            color: #222;
+        }
+
+        header {
+            background-color: #125740;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        nav {
+            background-color: #092c22;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #9fe0b5;
+        }
+
+        .quiz-container {
+            background-color: white;
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #125740;
+        }
+
+        #question {
+            font-size: 23px;
+            margin-bottom: 25px;
+        }
+
+        .answer {
+            display: block;
+            background-color: #f0f0f0;
+            border: 2px solid #ddd;
+            padding: 16px;
+            margin: 12px 0;
+            width: 100%;
+            text-align: left;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .answer:hover:not(:disabled) {
+            background-color: #d9eee1;
+            border-color: #125740;
+        }
+
+        .answer:disabled {
+            cursor: default;
+        }
+
+        .correct {
+            background-color: #b9e8c9 !important;
+            border-color: green !important;
+        }
+
+        .incorrect {
+            background-color: #f5b5b5 !important;
+            border-color: red !important;
+        }
+
+        #next-btn, #restart-btn {
+            background-color: #125740;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        #next-btn:hover, #restart-btn:hover {
+            background-color: #092c22;
+        }
+
+        #next-btn {
+            display: none;
+        }
+
+        #feedback {
+            font-weight: bold;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        #progress {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        #result {
+            display: none;
+            text-align: center;
+        }
+
+        #result h2 {
+            font-size: 32px;
+        }
+
+        #score-display {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            background-color: #092c22;
+            color: white;
+            padding: 20px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 750px) {
+            .quiz-container {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>NFL Trivia</h1>
+        <p>Let's see how much you actually know about football.</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="scratch.html">NFL Fan Page</a>
+        <a href="app.html">NFL Trivia</a>
+        <a href="resume.html">Résumé</a>
+    </nav>
+
+    <div class="quiz-container">
+
+        <div id="quiz">
+            <h2>NFL Knowledge Test</h2>
+
+            <p id="progress"></p>
+
+            <h3 id="question"></h3>
+
+            <div id="answers"></div>
+
+            <p id="feedback"></p>
+
+            <button id="next-btn" onclick="nextQuestion()">
+                Next Question
+            </button>
+        </div>
+
+        <div id="result">
+            <h2>Quiz Finished!</h2>
+
+            <p id="score-display"></p>
+
+            <p id="final-message"></p>
+
+            <button id="restart-btn" onclick="restartQuiz()">
+                Play Again
+            </button>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>IS 201 Website Project</p>
+    </footer>
+
+    <script>
+
+        const questions = [
+            {
+                question: "Which team won Super Bowl III?",
+                answers: [
+                    "Baltimore Colts",
+                    "New York Jets",
+                    "Green Bay Packers",
+                    "Kansas City Chiefs"
+                ],
+                correct: 1
+            },
+            {
+                question: "Who has the most career passing yards in NFL history?",
+                answers: [
+                    "Tom Brady",
+                    "Peyton Manning",
+                    "Drew Brees",
+                    "Aaron Rodgers"
+                ],
+                correct: 0
+            },
+            {
+                question: "Which team went undefeated during the 1972 season, including the playoffs?",
+                answers: [
+                    "New England Patriots",
+                    "Pittsburgh Steelers",
+                    "Miami Dolphins",
+                    "Dallas Cowboys"
+                ],
+                correct: 2
+            },
+            {
+                question: "Who guaranteed a Jets victory before Super Bowl III?",
+                answers: [
+                    "Joe Namath",
+                    "Don Maynard",
+                    "Curtis Martin",
+                    "Mark Sanchez"
+                ],
+                correct: 0
+            },
+            {
+                question: "Which NFL team has won the most Super Bowls?",
+                answers: [
+                    "Dallas Cowboys",
+                    "San Francisco 49ers",
+                    "New England Patriots and Pittsburgh Steelers",
+                    "Green Bay Packers"
+                ],
+                correct: 2
+            },
+            {
+                question: "Who holds the NFL record for most career rushing yards?",
+                answers: [
+                    "Barry Sanders",
+                    "Walter Payton",
+                    "Adrian Peterson",
+                    "Emmitt Smith"
+                ],
+                correct: 3
+            },
+            {
+                question: "What stadium do the New York Jets play in?",
+                answers: [
+                    "MetLife Stadium",
+                    "Gillette Stadium",
+                    "Highmark Stadium",
+                    "Lincoln Financial Field"
+                ],
+                correct: 0
+            },
+            {
+                question: "Which quarterback was drafted first overall in the 2021 NFL Draft?",
+                answers: [
+                    "Zach Wilson",
+                    "Justin Fields",
+                    "Trevor Lawrence",
+                    "Mac Jones"
+                ],
+                correct: 2
+            },
+            {
+                question: "Which team lost four consecutive Super Bowls in the 1990s?",
+                answers: [
+                    "Minnesota Vikings",
+                    "Buffalo Bills",
+                    "Denver Broncos",
+                    "Cincinnati Bengals"
+                ],
+                correct: 1
+            },
+            {
+                question: "Who won the first two Super Bowls?",
+                answers: [
+                    "Kansas City Chiefs",
+                    "Oakland Raiders",
+                    "New York Jets",
+                    "Green Bay Packers"
+                ],
+                correct: 3
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function displayQuestion() {
+
+            answered = false;
+
+            const q = questions[currentQuestion];
+
+            document.getElementById("progress").textContent =
+                "Question " + (currentQuestion + 1) + " of " + questions.length;
+
+            document.getElementById("question").textContent = q.question;
+
+            document.getElementById("feedback").textContent = "";
+
+            document.getElementById("next-btn").style.display = "none";
+
+            const answersDiv = document.getElementById("answers");
+
+            answersDiv.innerHTML = "";
+
+            q.answers.forEach((answer, index) => {
+
+                const button = document.createElement("button");
+
+                button.textContent = answer;
+                button.className = "answer";
+
+                button.onclick = function() {
+                    checkAnswer(index, button);
+                };
+
+                answersDiv.appendChild(button);
+
+            });
+        }
+
+        function checkAnswer(selected, selectedButton) {
+
+            if (answered) {
+                return;
+            }
+
+            answered = true;
+
+            const correctIndex = questions[currentQuestion].correct;
+
+            const buttons = document.querySelectorAll(".answer");
+
+            buttons.forEach(button => button.disabled = true);
+
+            if (selected === correctIndex) {
+
+                score++;
+
+                selectedButton.classList.add("correct");
+
+                document.getElementById("feedback").textContent =
+                    "Correct!";
+
+                document.getElementById("feedback").style.color = "green";
+
+            } else {
+
+                selectedButton.classList.add("incorrect");
+
+                buttons[correctIndex].classList.add("correct");
+
+                document.getElementById("feedback").textContent =
+                    "Wrong. The correct answer is " +
+                    questions[currentQuestion].answers[correctIndex] + ".";
+
+                document.getElementById("feedback").style.color = "red";
+
+            }
+
+            document.getElementById("next-btn").style.display = "inline-block";
+
+            if (currentQuestion === questions.length - 1) {
+                document.getElementById("next-btn").textContent = "See Results";
+            } else {
+                document.getElementById("next-btn").textContent = "Next Question";
+            }
+        }
+
+        function nextQuestion() {
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+
+                displayQuestion();
+
+            } else {
+
+                showResults();
+
+            }
+        }
+
+        function showResults() {
+
+            document.getElementById("quiz").style.display = "none";
+
+            document.getElementById("result").style.display = "block";
+
+            document.getElementById("score-display").textContent =
+                "You got " + score + " out of " + questions.length + " correct!";
+
+            let message = "";
+
+            if (score === 10) {
+                message = "10/10. You actually know ball.";
+            } else if (score >= 7) {
+                message = "Pretty solid. You know your football.";
+            } else if (score >= 4) {
+                message = "Not terrible, but you definitely missed some easy ones.";
+            } else {
+                message = "You might need to start watching football.";
+            }
+
+            document.getElementById("final-message").textContent = message;
+        }
+
+        function restartQuiz() {
+
+            currentQuestion = 0;
+            score = 0;
+
+            document.getElementById("quiz").style.display = "block";
+
+            document.getElementById("result").style.display = "none";
+
+            displayQuestion();
+        }
+
+        displayQuestion();
+
+    </script>
+
+</body>
+</html>

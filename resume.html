@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parker Burnham | Resume</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f5;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #125740;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        nav {
+            background-color: #092c22;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #9fe0b5;
+        }
+
+        .resume {
+            background-color: white;
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .contact {
+            text-align: center;
+            border-bottom: 2px solid #125740;
+            padding-bottom: 20px;
+        }
+
+        .contact h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .contact p {
+            margin: 5px;
+        }
+
+        .contact a {
+            color: #125740;
+        }
+
+        h2 {
+            color: #125740;
+            border-bottom: 2px solid #125740;
+            padding-bottom: 6px;
+            margin-top: 35px;
+            text-transform: uppercase;
+            font-size: 21px;
+        }
+
+        .entry {
+            margin-top: 22px;
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 15px;
+        }
+
+        .entry-header h3 {
+            margin: 0;
+            font-size: 17px;
+        }
+
+        .location {
+            color: #555;
+            white-space: nowrap;
+        }
+
+        .entry-subheader {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 3px;
+        }
+
+        .position {
+            font-style: italic;
+        }
+
+        .dates {
+            color: #555;
+            white-space: nowrap;
+        }
+
+        ul {
+            margin-top: 10px;
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 7px;
+        }
+
+        footer {
+            background-color: #092c22;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 700px) {
+            .resume {
+                margin: 15px;
+                padding: 22px;
+            }
+
+            .entry-header,
+            .entry-subheader {
+                display: block;
+            }
+
+            .location,
+            .dates {
+                display: block;
+                white-space: normal;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>My Resume</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="scratch.html">NFL Fan Page</a>
+        <a href="app.html">NFL Trivia</a>
+        <a href="resume.html">Resume</a>
+    </nav>
+
+    <div class="resume">
+
+        <div class="contact">
+            <h1>Parker Burnham</h1>
+            <p>5918 Shepherds Path Rd., Highland, UT 84003</p>
+            <p>
+                (385) 447-9428 |
+                <a href="mailto:burnpar1@byu.edu">burnpar1@byu.edu</a>
+            </p>
+        </div>
+
+        <!-- EDUCATION -->
+
+        <h2>Education</h2>
+
+        <div class="entry">
+            <div class="entry-header">
+                <h3>Brigham Young University</h3>
+                <span class="location">Provo, UT</span>
+            </div>
+
+            <div class="entry-subheader">
+                <span class="position">Pre-Business, Intended Finance Major</span>
+                <span class="dates">Sep 2026 – Present</span>
+            </div>
+
+            <ul>
+                <li>BYU Heritage Scholarship, Merit-based, Brigham Young University</li>
+                <li>Member of BYU Finance Society, Private Equity/ Venture Capital Association, Investment Banking Association</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-header">
+                <h3>Utah Valley University</h3>
+                <span class="location">Orem, UT</span>
+            </div>
+
+            <div class="entry-subheader">
+                <span class="position">Associate of Science in University Studies, with Honors</span>
+                <span class="dates">Aug 2023 – May 2026</span>
+            </div>
+
+            <ul>
+                <li>GPA: 3.74 / 4.00</li>
+                <li>Completed through concurrent enrollment during high school</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-header">
+                <h3>Lone Peak High School</h3>
+                <span class="location">Highland, UT</span>
+            </div>
+
+            <div class="entry-subheader">
+                <span class="position">High School Diploma</span>
+                <span class="dates">Aug 2023 – May 2026</span>
+            </div>
+
+            <ul>
+                <li>ACT 35 / 36, 99th percentile</li>
+                <li>Graduated top 30 in a class of over 900 students</li>
+                <li>Cross-country runner and Varsity tennis player Junior and Senior year</li>
+            </ul>
+        </div>
+
+        <!-- EXPERIENCE -->
+
+        <h2>Experience</h2>
+
+        <div class="entry">
+            <div class="entry-header">
+                <h3>GFG Financial (Accounting, Tax &amp; Business Advisory Firm)</h3>
+                <span class="location">Kennewick, WA</span>
+            </div>
+
+            <div class="entry-subheader">
+                <span class="position">Project &amp; Design Manager</span>
+                <span class="dates">Aug 2026 – Present</span>
+            </div>
+
+            <ul>
+                <li>Developed a sales process automation tool designed to reduce proposal time by four hours per prospective client</li>
+                <li>Designed a booth and planned for upcoming trade shows expected to generate over $40,000 in revenue</li>
+                <li>Worked with the team improving the look of their website by targeting services towards the construction industry</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-header">
+                <h3>Logan Ketch LLC (Residential Landscaping &amp; Irrigation Services)</h3>
+                <span class="location">Pleasant Grove, UT</span>
+            </div>
+
+            <div class="entry-subheader">
+                <span class="position">Landscaping Crew Lead</span>
+                <span class="dates">May 2024 – Jun 2026</span>
+            </div>
+
+            <ul>
+                <li>Led a two-person crew providing services to 16 residential properties from Bountiful to Spanish Fork Utah</li>
+                <li>Independently coordinated transportation, landscaping, and irrigation services during shifts of up to 12 hours</li>
+                <li>Hired and trained an additional employee while leading daily landscaping transportation and services</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-header">
+                <h3>Glide Window Cleaning (Subscription Based Residential Window Cleaning)</h3>
+                <span class="location">Bountiful, UT</span>
+            </div>
+
+            <div class="entry-subheader">
+                <span class="position">Sales Representative</span>
+                <span class="dates">Jun 2026 – Aug 2026</span>
+            </div>
+
+            <ul>
+                <li>Generated over $10,000 in revenue through direct sales of residential window cleaning over a six-week period</li>
+                <li>Created new customers expected to stay with the company for over 2 years through daily face-to-face interaction</li>
+            </ul>
+        </div>
+
+        <!-- PROJECT EXPERIENCE -->
+
+        <h2>Project Experience</h2>
+
+        <div class="entry">
+            <div class="entry-header">
+                <h3>Sapphire Wealth Management (Utah-Based Wealth Management Firm)</h3>
+                <span class="location">Lehi, UT</span>
+            </div>
+
+            <div class="entry-subheader">
+                <span class="position">Sapphire Wealth Management Case Competition</span>
+                <span class="dates">Oct 2026 – Present</span>
+            </div>
+
+            <ul>
+                <li>Researching and creating insights regarding a rapidly growing real-estate market in Utah with 73% private owners</li>
+                <li>Presenting my suggestions through a PowerPoint presentation to the company in a team-based competition</li>
+                <li>Suggested a three-step plan focused on the commercial Real estate market in the Salt Lake County area</li>
+            </ul>
+        </div>
+
+        <!-- LEADERSHIP AND SERVICE -->
+
+        <h2>Leadership &amp; Service</h2>
+
+        <div class="entry">
+            <div class="entry-header">
+                <h3>Lone Peak High School | Student Government (Student council leadership for my high school)</h3>
+                <span class="location">Highland, UT</span>
+            </div>
+
+            <div class="entry-subheader">
+                <span class="position">Service Representative/Secretary</span>
+                <span class="dates">Aug 2023 – May 2026</span>
+            </div>
+
+            <ul>
+                <li>Led multiple fundraisers and service activities involving the student body including raising over $20,000 for make-a-wish foundation by creating a fundraising competition involving over 300 students</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-header">
+                <h3>Race Cats (Cross country coaching for Elementary School students)</h3>
+                <span class="location">Highland, UT</span>
+            </div>
+
+            <div class="entry-subheader">
+                <span class="position">Volunteer Cross Country Coach</span>
+                <span class="dates">Aug 2024 – Nov 2025</span>
+            </div>
+
+            <ul>
+                <li>Coached elementary school students aged 6-12 during my time as a cross-country runner in high school</li>
+            </ul>
+        </div>
+
+        <!-- AWARDS, SKILLS AND INTERESTS -->
+
+        <h2>Awards, Skills &amp; Interests</h2>
+
+        <ul>
+            <li>German (Intermediate)</li>
+            <li>Academic All-State (Tennis and Cross Country); Dee Pace Theatre Scholarship; PTSA Academic Scholarship</li>
+            <li>Professional Acting (11 Hale Theater Productions from 2018 to 2024)</li>
+            <li>National Broadway Tour Swing (understudy for six roles)</li>
+            <li>Rock climbing &amp; bouldering, die-hard BYU Cougars fan, Disappointed New York Jets fan</li>
+        </ul>
+
+    </div>
+
+    <footer>
+        <p>IS 201 Website Project</p>
+    </footer>
+
+</body>
+</html>

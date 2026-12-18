@@ -1,0 +1,177 @@
+/* Main page styles */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #e8eee9;
+    color: #222222;
+    line-height: 1.7;
+}
+
+/* Header */
+
+.header {
+    background-color: #125740;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.header h1 {
+    font-size: 40px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    font-size: 18px;
+}
+
+/* Navigation */
+
+.navigation {
+    background-color: #092c22;
+    padding: 15px;
+    text-align: center;
+}
+
+.navigation a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+.navigation a:hover {
+    color: #9fe0b5;
+}
+
+/* Main content */
+
+.main {
+    background-color: white;
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.main h2 {
+    color: #125740;
+    border-bottom: 2px solid #125740;
+    padding-bottom: 8px;
+    margin-top: 40px;
+}
+
+.main p {
+    font-size: 17px;
+}
+
+.main li {
+    margin-bottom: 8px;
+}
+
+/* Image */
+
+.football-image {
+    display: block;
+    width: 100%;
+    max-width: 750px;
+    height: auto;
+    margin: 25px auto;
+    border-radius: 8px;
+}
+
+.caption {
+    text-align: center;
+    font-size: 13px !important;
+    color: #666666;
+}
+
+/* YouTube video */
+
+.video-container {
+    max-width: 750px;
+    margin: 25px auto;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 420px;
+    border: none;
+    border-radius: 8px;
+}
+
+/* Tableau visualization */
+
+.tableau-container {
+    width: 100%;
+    margin: 25px auto;
+}
+
+.tableau-container iframe {
+    width: 100%;
+    height: 650px;
+    border: none;
+}
+
+/* Trivia button */
+
+.button {
+    display: inline-block;
+    background-color: #125740;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+.button:hover {
+    background-color: #092c22;
+}
+
+/* Back to top */
+
+.back-to-top {
+    display: inline-block;
+    margin-top: 20px;
+    color: #125740;
+    font-weight: bold;
+}
+
+/* Footer */
+
+.footer {
+    background-color: #092c22;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.footer a {
+    color: white;
+}
+
+/* Mobile screens */
+
+@media (max-width: 700px) {
+    .main {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    .navigation a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .video-container iframe {
+        height: 240px;
+    }
+
+    .tableau-container iframe {
+        height: 500px;
+    }
+}

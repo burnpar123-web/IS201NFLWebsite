@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My NFL Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f5;
+            color: #222;
+        }
+
+        header {
+            background-color: #125740;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background-color: #092c22;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 18px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #9fe0b5;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #125740, #092c22);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: white;
+            color: #125740;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background-color: #d9eee1;
+        }
+
+        .content {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .content h2 {
+            color: #125740;
+            margin-bottom: 20px;
+        }
+
+        .content > p {
+            line-height: 1.7;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 280px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #125740;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            line-height: 1.6;
+        }
+
+        footer {
+            background-color: #092c22;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>My NFL Website</h1>
+        <p>Mostly about the Jets because they're my favorite team.</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="scratch.html">NFL Fan Page</a>
+        <a href="app.html">NFL Trivia</a>
+        <a href="resume.html">Résumé</a>
+    </nav>
+
+    <section class="hero">
+        <h2>My NFL Website</h2>
+        <p>
+            I've been watching football for as long as I can remember,
+            and unfortunately I'm a Jets fan.
+        </p>
+        <a class="button" href="scratch.html">NFL Fan Page</a>
+    </section>
+
+    <section class="content">
+        <h2>About This Website</h2>
+
+        <p>
+            I've always been a huge NFL fan. My favorite team is the New York Jets,
+            which has honestly been pretty miserable, but I still watch them every week.
+            I wanted to make this website about football because it's something I actually
+            care about and know a lot about.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>New York Jets</h3>
+                <p>
+                    My favorite team. They've been terrible for most of my life,
+                    but I'm still convinced they'll eventually figure it out.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>NFL Fan Page</h3>
+                <p>
+                    My favorite teams, some NFL highlights, and my opinions on football.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>NFL Trivia</h3>
+                <p>
+                    I made an NFL trivia game to see how much people actually know about football.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>IS 201 Website Project</p>
+    </footer>
+
+</body>
+</html>
